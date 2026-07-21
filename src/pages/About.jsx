@@ -12,7 +12,7 @@ const asset = (p) => import.meta.env.BASE_URL + p;
 export default function About() {
   usePageMeta(
     'About Dr. Rajpal Singh — Petvet Care | Veterinary doctor, Darbhanga',
-    'Dr. Rajpal Singh (B.V.Sc) is a home-visit veterinary doctor serving Sundarpur, Darbhanga and the Mithila region. His story, services and recognition.'
+    'Meet Dr. Rajpal Singh, founder of Petvet Care, known for practical home-visit veterinary care across Sundarpur, Darbhanga and the Mithila region.'
   );
 
   return (

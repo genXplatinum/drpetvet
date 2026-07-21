@@ -26,7 +26,7 @@ export const site = {
   name: 'Petvet Care',
   short: 'Petvet Care',
   doctor: 'Dr. Rajpal Singh',
-  qualification: 'B.V.Sc & A.H.',
+  qualification: 'Home-visit animal care in Darbhanga',
   domain: 'drpetvet.in',
   est: '2018',
   greeting: 'गोर लागी',                       // Maithili respectful greeting
@@ -182,13 +182,13 @@ export const doctor = {
   name: 'Dr. Rajpal Singh',
   nameMai: 'डॉक्टर राजपाल सिंह',
   role: 'Veterinary Doctor · Founder, Petvet Care',
-  qualification: 'B.V.Sc & A.H. (Bachelor of Veterinary Science & Animal Husbandry)',
+  qualification: 'Trusted home-visit animal care across Darbhanga & Mithila',
   photo: import.meta.env.BASE_URL + 'About/2.jpg',
   headline: 'A village vet who actually picks up the phone.',
   headlineMai: 'गाम के डॉक्टर, जे फोन उठबैत छथि।',
   bio: [
-    'Dr. Rajpal Singh is the founder and owner of Petvet Care and a qualified veterinary doctor (B.V.Sc & A.H.) serving Sundarpur, Darbhanga and the wider Mithila region of Bihar. He grew up around cattle and farms, so he knows that here an animal is not just a pet. It is the family’s income and very often its food.',
-    'Instead of sitting behind a clinic counter, he started Petvet Care with one simple promise: the doctor comes to you. From a buffalo struggling to give birth at dawn to a child’s injured puppy at night, he has spent over a decade on the road and treated thousands of animals across the district.',
+    'Dr. Rajpal Singh is the founder and owner of Petvet Care, serving Sundarpur, Darbhanga and the wider Mithila region with practical, door-to-door animal care. He grew up around cattle and farms, so he knows that here an animal is not just a pet. It is the family’s income and very often its food.',
+    'Instead of sitting behind a clinic counter, he built Petvet Care around one simple promise: the doctor comes to you. From a buffalo struggling to give birth at dawn to a child’s injured puppy at night, his work has been shaped by years of field visits, close observation and patient follow-up across the district.',
     'Honest advice, a steady hand, and a phone that actually gets answered. That is what Petvet Care is about.',
   ],
   quote:

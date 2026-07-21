@@ -40,7 +40,8 @@ export default function Footer() {
           <div className="footer__brand">
             <span className="footer__brand-head"><Mark size={36} /> <span>Petvet Care</span></span>
             <p className="footer__tag">
-              {site.doctor} · {site.qualification}. {site.taglineEn} Home visits across Darbhanga & Mithila.
+              {site.doctor} leads Petvet Care with trusted home visits across Darbhanga & Mithila.
+              {site.taglineEn}
             </p>
           </div>
 
@@ -71,7 +72,7 @@ export default function Footer() {
 
         <p className="footer__seo">
           Petvet Care is a home-visit veterinary doctor (pashu chikitsak) in Darbhanga, Bihar.
-          Dr. Rajpal Singh (B.V.Sc & A.H.) treats cows, buffaloes, dogs, cats and birds at your
+          Dr. Rajpal Singh brings practical animal care for cows, buffaloes, dogs, cats and birds at your
           doorstep across Sundarpur, Laheriasarai, Benipur, Jale and nearby villages of the Mithila region —
           home visits, vaccination, cattle treatment and emergency animal care.
         </p>

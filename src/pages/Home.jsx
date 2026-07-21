@@ -12,7 +12,7 @@ import './Home.css';
 export default function Home() {
   usePageMeta(
     'Petvet Care — Pashu chikitsa, ahaank angna dhari | Dr. Rajpal Singh, Darbhanga',
-    'Home-visit veterinary care for cattle, pets and birds across Darbhanga and Mithila. Dr. Rajpal Singh (B.V.Sc) comes to your courtyard.'
+    'Home-visit veterinary care for cattle, pets and birds across Darbhanga and Mithila. Dr. Rajpal Singh comes to your courtyard.'
   );
 
   return (
@@ -29,7 +29,7 @@ export default function Home() {
             </h1>
             <p className="hero__tagline mai">{site.tagline}</p>
             <p className="hero__sub">
-              {site.doctor} ({site.qualification}) treats your cows, buffaloes, dogs, cats and birds at home.
+              {site.doctor} brings trusted home-visit care for your cows, buffaloes, dogs, cats and birds.
               No stressful trips to a clinic, no waiting around. Just good care, where your animals are.
             </p>
             <div className="hero__actions">
