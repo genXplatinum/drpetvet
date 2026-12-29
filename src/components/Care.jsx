@@ -29,7 +29,7 @@ export function Locations() {
       <p>Dr. Rajpal travels from {site.city}. Send your village name or a nearby landmark to check whether he can visit.</p>
       <p className="towns">{coverage.slice(0,-1).join(', ')}.</p>
       <a className="text-link" href={wa('Namaste Dr. Rajpal, do you visit my village? My location is: ')} target="_blank" rel="noreferrer">
-        <Icon name="whatsapp" size={19}/><span lang="mai">मोर गाम पुछू</span>
+        <Icon name="whatsapp" size={19}/><span lang="mai">अपन गामक बारे मे पूछू</span>
       </a>
     </div>
   </section>;
@@ -37,7 +37,7 @@ export function Locations() {
 export function Steps() {
   return <section className="visit-steps">
     <div className="wrap section">
-      <Greeting>कोना</Greeting><h2>How a visit works</h2>
+      <Greeting>सेवा कोना भेटत?</Greeting><h2>How a visit works</h2>
       <ol>
         {process.map(s => <li key={s.step}>
           <span className="step" lang="mai">{s.step}</span>

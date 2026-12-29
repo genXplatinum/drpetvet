@@ -49,7 +49,7 @@ export const site = {
 export const ui = {
   bookWa: 'WhatsApp पर गप करू',   // talk on WhatsApp
   bookWaEn: 'Book on WhatsApp',
-  callNow: 'अखने फोन करू',         // call right now
+  callNow: 'एखने फोन करू',         // call right now
   learnMore: 'आर देखू',            // see more
   readStory: 'पूरा कथा पढ़ू',       // read the full story
   allServices: 'सभ सेवा देखू',     // see all services
@@ -59,7 +59,7 @@ export const ui = {
 export const nav = [
   { label: 'Home', mai: 'घर', to: '/' },
   { label: 'Services', mai: 'सेवा', to: '/services' },
-  { label: 'About', mai: 'बारे', to: '/about' },
+  { label: 'About', mai: 'परिचय', to: '/about' },
   { label: 'Contact', mai: 'सम्पर्क', to: '/contact' },
 ];
 
@@ -67,7 +67,7 @@ export const nav = [
 export const services = [
   {
     id: 'cattle', icon: 'cow', accent: 'leaf',
-    title: 'Cattle & Buffalo Care', mai: 'गाय-महिंस सेवा',
+    title: 'Cattle & Buffalo Care', mai: 'गाय आ महिसक सेवा',
     summary:
       'Dr. Rajpal examines cows and buffaloes at your farm or gaushala, from routine pregnancy checks to help during calving.',
     points: [
@@ -79,7 +79,7 @@ export const services = [
   },
   {
     id: 'pets', icon: 'dog', accent: 'sindoor',
-    title: 'Dog & Cat Care', mai: 'कुकुर-बिलाइ सेवा',
+    title: 'Dog & Cat Care', mai: 'कुकुर आ बिलाइक सेवा',
     summary:
       'The examination takes place at home. You can show the doctor where your dog or cat sleeps, what they eat and what has changed.',
     points: [
@@ -91,7 +91,7 @@ export const services = [
   },
   {
     id: 'birds', icon: 'bird', accent: 'peacock',
-    title: 'Birds & Poultry', mai: 'चिड़ै-मुर्गी सेवा',
+    title: 'Birds & Poultry', mai: 'चिड़ै आ मुर्गीक सेवा',
     summary:
       'For a pet bird or a backyard flock, tell Dr. Rajpal how many birds you keep and how many seem unwell.',
     points: [
@@ -103,7 +103,7 @@ export const services = [
   },
   {
     id: 'vaccination', icon: 'syringe', accent: 'magenta',
-    title: 'Vaccination & Deworming', mai: 'टीका आ कीड़ा-दवाइ',
+    title: 'Vaccination & Deworming', mai: 'टीका आ कीड़ाक दवाइ',
     summary:
       'Arrange a visit for one animal or the whole herd. If you have a record of earlier vaccinations, you can share it with the doctor.',
     points: [
@@ -115,7 +115,7 @@ export const services = [
   },
   {
     id: 'emergency', icon: 'cross', accent: 'sindoor',
-    title: 'Emergency Home Visits', mai: 'तुरंत सेवा',
+    title: 'Emergency Home Visits', mai: 'आपातकालीन सेवा',
     summary:
       'Call Dr. Rajpal directly. Give your village name and the nearest landmark so he can confirm when he can reach you.',
     points: [
@@ -141,7 +141,7 @@ export const services = [
 
 /* ---------- How a home visit works ---------- */
 export const process = [
-  { step: '०१', title: 'Call or WhatsApp', mai: 'फोन वा WhatsApp करू',
+  { step: '०१', title: 'Call or WhatsApp', mai: 'फोन करू वा WhatsApp पर गप करू',
     body: 'Tell us which animal it is, what the problem looks like, and your village. One message on WhatsApp is enough to get started.' },
   { step: '०२', title: 'We fix a time', mai: 'समय तय होइत अछि',
     body: 'Dr. Rajpal calls back to confirm the time and directions. For urgent visits, call him directly.' },
@@ -155,20 +155,20 @@ export const process = [
 export const why = [
   { icon: 'home', title: 'No stressful travel', mai: 'कोनो दौड़-भाग नहि',
     body: 'Your animal stays calm at home. No loading a hurt cow onto a cart or dragging a scared dog to a clinic.' },
-  { icon: 'clock', title: 'Faster in an emergency', mai: 'आपात मे तेज',
+  { icon: 'clock', title: 'Faster in an emergency', mai: 'आपातकाल मे शीघ्र सेवा',
     body: 'For bloat, poisoning or a hard labour, the doctor reaches you instead of you racing around to find one.' },
-  { icon: 'rupee', title: 'Honest, fair pricing', mai: 'ईमानदार दाम',
+  { icon: 'rupee', title: 'Honest, fair pricing', mai: 'उचित दाम',
     body: 'Dr. Rajpal confirms the visit fee before setting out. Medicines are charged separately.' },
-  { icon: 'heart', title: 'One doctor you can trust', mai: 'भरोसा के डॉक्टर',
+  { icon: 'heart', title: 'One doctor you can trust', mai: 'भरोसाक डॉक्टर',
     body: 'The same familiar doctor every time, who knows your animals and your family.' },
 ];
 
 /* ---------- Stats ---------- */
 export const stats = [
-  { value: '5000+', label: 'Animals treated', mai: 'पशु के इलाज' },
+  { value: '5000+', label: 'Animals treated', mai: 'पशुक इलाज' },
   { value: '40+', label: 'Villages covered', mai: 'गाम' },
-  { value: '10+', label: 'Years of practice', mai: 'बरख अनुभव' },
-  { value: '24/7', label: 'Emergency on call', mai: 'आपात सेवा' },
+  { value: '10+', label: 'Years of practice', mai: 'बरखक अनुभव' },
+  { value: '24/7', label: 'Emergency on call', mai: 'आपातकालीन सेवा' },
 ];
 
 /* ---------- Coverage ---------- */
@@ -185,7 +185,7 @@ export const doctor = {
   qualification: 'Trusted home-visit animal care across Darbhanga & Mithila',
   photo: import.meta.env.BASE_URL + 'About/2.webp',
   headline: 'A village vet who actually picks up the phone.',
-  headlineMai: 'गाम के डॉक्टर, जे फोन उठबैत छथि।',
+  headlineMai: 'गामक डॉक्टर, जे फोन उठबैत छथि।',
   bio: [
     'Dr. Rajpal Singh is the founder and owner of Petvet Care, serving Sundarpur, Darbhanga and the wider Mithila region with practical, door-to-door animal care. He grew up around cattle and farms, so he knows that here an animal is not just a pet. It is the family’s income and very often its food.',
     'Instead of sitting behind a clinic counter, he built Petvet Care around one simple promise: the doctor comes to you. From a buffalo struggling to give birth at dawn to a child’s injured puppy at night, his work has been shaped by years of field visits, close observation and patient follow-up across the district.',
@@ -193,7 +193,7 @@ export const doctor = {
   ],
   quote:
     'An animal cannot tell you where it hurts. So I read it, treat it, and put a worried family at ease, right there at their own door.',
-  quoteMai: 'पशु बाजि नहि सकैत अछि जे कतय दर्द अछि। हमर काज छै ओकरा बुझब आ ठीक करब, अहीं घर पर।',
+  quoteMai: 'पशु कहि नहि सकैत अछि जे ओकरा कतय पीड़ा अछि। हम ओकर पीड़ा बुझि कऽ इलाज करैत छी आ अहाँक घर पर अहाँक परिवार केँ ढाढ़स दैत छी।',
 };
 
 /* ---------- Doctor gallery (public/About) ---------- */

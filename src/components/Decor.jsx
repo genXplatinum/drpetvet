@@ -12,7 +12,7 @@ export function SketchUnderline({ className = '' }) {
 /* Festive bilingual marquee — animals in Maithili + English with ink diamonds. */
 export function Marquee() {
   const words = [
-    ['गाय', 'Cattle'], ['महिंस', 'Buffalo'], ['कुकुर', 'Dog'],
+    ['गाय', 'Cattle'], ['महिस', 'Buffalo'], ['कुकुर', 'Dog'],
     ['बिलाइ', 'Cat'], ['चिड़ै', 'Bird'], ['मुर्गी', 'Poultry'],
   ];
   const Strip = () => (

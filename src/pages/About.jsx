@@ -6,7 +6,7 @@ export default function About() {
     <>
       <section className="wrap portrait profile section">
         <div>
-          <Greeting>हमरा सभक बारे</Greeting>
+          <Greeting>हमरा सभक परिचय</Greeting>
           <h1>{doctor.name}</h1>
           <p lang="mai" className="second-title">{doctor.nameMai}</p>
           <p>{doctor.role}</p>

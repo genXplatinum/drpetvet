@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="foot">
       <div className="wrap">
         <div className="foot-reach">
-          <h2 lang="mai">अहाँक पशु केँ मदद चाही?</h2>
+          <h2 lang="mai">अहाँक पशु केँ इलाजक जरूरत अछि?</h2>
           <ContactLinks/>
         </div>
         <div className="foot-main">

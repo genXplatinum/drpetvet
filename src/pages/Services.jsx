@@ -28,7 +28,7 @@ export default function Services() {
               <p>{s.summary}</p>
               <ul>{s.points.map(item=><li key={item}>{item}</li>)}</ul>
               <a className="text-link" href={wa('Namaste Dr. Rajpal, I need help with '+s.title+'. My animal is ')} target="_blank" rel="noreferrer">
-                <Icon name="whatsapp" size={20}/><span lang="mai">ई बारे मे पुछू</span>
+                <Icon name="whatsapp" size={20}/><span lang="mai">एहि सेवाक बारे मे पूछू</span>
               </a>
             </div>
           </section>)}
