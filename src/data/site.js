@@ -29,10 +29,10 @@ export const site = {
   qualification: 'Home-visit animal care in Darbhanga',
   domain: 'drpetvet.in',
   est: '2018',
-  greeting: 'गोर लागी',                       // Maithili respectful greeting
-  tagline: 'पशु चिकित्सा, अहाँक अंगना धरि।',    // Maithili
+  greeting: 'सादर प्रणाम',                       // Maithili respectful greeting
+  tagline: 'पशुक इलाज, अहाँक घर पर।',    // Maithili
   taglineEn: 'Veterinary care, right at your courtyard.',
-  bhar: 'अहाँक पशु, हमर परिवार।',              // "Your animal, our family."
+  bhar: 'अहाँक पशु हमरा लेल परिवार सन अछि।',              // "Your animal, our family."
   bharEn: 'Your animal is family to us.',
   city: 'Sundarpur, Darbhanga',
   region: 'Mithila · Bihar, India',
@@ -47,17 +47,17 @@ export const site = {
 
 /* Maithili UI labels (with English where shown together) */
 export const ui = {
-  bookWa: 'WhatsApp पर गप करू',   // talk on WhatsApp
+  bookWa: 'WhatsApp पर सनेस पठाउ',   // talk on WhatsApp
   bookWaEn: 'Book on WhatsApp',
-  callNow: 'एखने फोन करू',         // call right now
-  learnMore: 'आर देखू',            // see more
-  readStory: 'पूरा कथा पढ़ू',       // read the full story
+  callNow: 'एखनहि फोन करू',         // call right now
+  learnMore: 'आओर देखू',            // see more
+  readStory: 'पूरा परिचय पढ़ू',       // read the full story
   allServices: 'सभ सेवा देखू',     // see all services
-  backTop: 'ऊपर चलू',             // go up
+  backTop: 'ऊपर जाउ',             // go up
 };
 
 export const nav = [
-  { label: 'Home', mai: 'घर', to: '/' },
+  { label: 'Home', mai: 'मुखपृष्ठ', to: '/' },
   { label: 'Services', mai: 'सेवा', to: '/services' },
   { label: 'About', mai: 'परिचय', to: '/about' },
   { label: 'Contact', mai: 'सम्पर्क', to: '/contact' },
@@ -67,7 +67,7 @@ export const nav = [
 export const services = [
   {
     id: 'cattle', icon: 'cow', accent: 'leaf',
-    title: 'Cattle & Buffalo Care', mai: 'गाय आ महिसक सेवा',
+    title: 'Cattle & Buffalo Care', mai: 'गाइ-महिसक इलाज',
     summary:
       'Dr. Rajpal examines cows and buffaloes at your farm or gaushala, from routine pregnancy checks to help during calving.',
     points: [
@@ -79,7 +79,7 @@ export const services = [
   },
   {
     id: 'pets', icon: 'dog', accent: 'sindoor',
-    title: 'Dog & Cat Care', mai: 'कुकुर आ बिलाइक सेवा',
+    title: 'Dog & Cat Care', mai: 'कुकुर-बिलाइक इलाज',
     summary:
       'The examination takes place at home. You can show the doctor where your dog or cat sleeps, what they eat and what has changed.',
     points: [
@@ -91,7 +91,7 @@ export const services = [
   },
   {
     id: 'birds', icon: 'bird', accent: 'peacock',
-    title: 'Birds & Poultry', mai: 'चिड़ै आ मुर्गीक सेवा',
+    title: 'Birds & Poultry', mai: 'चिड़ै आ मुरगीक इलाज',
     summary:
       'For a pet bird or a backyard flock, tell Dr. Rajpal how many birds you keep and how many seem unwell.',
     points: [
@@ -103,7 +103,7 @@ export const services = [
   },
   {
     id: 'vaccination', icon: 'syringe', accent: 'magenta',
-    title: 'Vaccination & Deworming', mai: 'टीका आ कीड़ाक दवाइ',
+    title: 'Vaccination & Deworming', mai: 'टीका आ कीड़ा मारबाक दबाइ',
     summary:
       'Arrange a visit for one animal or the whole herd. If you have a record of earlier vaccinations, you can share it with the doctor.',
     points: [
@@ -115,7 +115,7 @@ export const services = [
   },
   {
     id: 'emergency', icon: 'cross', accent: 'sindoor',
-    title: 'Emergency Home Visits', mai: 'आपातकालीन सेवा',
+    title: 'Emergency Home Visits', mai: 'आपतकालमे इलाज',
     summary:
       'Call Dr. Rajpal directly. Give your village name and the nearest landmark so he can confirm when he can reach you.',
     points: [
@@ -127,7 +127,7 @@ export const services = [
   },
   {
     id: 'nutrition', icon: 'leaf', accent: 'haldi',
-    title: 'Nutrition & Advice', mai: 'खुराक आ सलाह',
+    title: 'Nutrition & Advice', mai: 'खोराक आ देखभालक सलाह',
     summary:
       'A healthy animal starts with the right food. Get simple, practical advice on feed, better milk yield, clean housing and keeping disease away.',
     points: [
@@ -141,34 +141,34 @@ export const services = [
 
 /* ---------- How a home visit works ---------- */
 export const process = [
-  { step: '०१', title: 'Call or WhatsApp', mai: 'फोन करू वा WhatsApp पर गप करू',
+  { step: '०१', title: 'Call or WhatsApp', mai: 'फोन करू वा WhatsApp पर सनेस पठाउ',
     body: 'Tell us which animal it is, what the problem looks like, and your village. One message on WhatsApp is enough to get started.' },
-  { step: '०२', title: 'We fix a time', mai: 'समय तय होइत अछि',
+  { step: '०२', title: 'We fix a time', mai: 'भेटक समय तय होएत',
     body: 'Dr. Rajpal calls back to confirm the time and directions. For urgent visits, call him directly.' },
-  { step: '०३', title: 'Doctor comes to you', mai: 'डॉक्टर अहाँक घर अबैत छथि',
+  { step: '०३', title: 'Doctor comes to you', mai: 'डाक्टर अहाँक घर एताह',
     body: 'He arrives with medicines and equipment, examines your animal calmly, and treats it on the spot.' },
-  { step: '०४', title: 'Care & follow up', mai: 'इलाज आ देखभाल',
+  { step: '०४', title: 'Care & follow up', mai: 'इलाज आ बादमे हालचाल',
     body: 'He explains what to do next and checks back later to make sure your animal is recovering well.' },
 ];
 
 /* ---------- Why home service ---------- */
 export const why = [
-  { icon: 'home', title: 'No stressful travel', mai: 'कोनो दौड़-भाग नहि',
+  { icon: 'home', title: 'No stressful travel', mai: 'पशुकेँ लऽ जायबाक झंझट नहि',
     body: 'Your animal stays calm at home. No loading a hurt cow onto a cart or dragging a scared dog to a clinic.' },
-  { icon: 'clock', title: 'Faster in an emergency', mai: 'आपातकाल मे शीघ्र सेवा',
+  { icon: 'clock', title: 'Faster in an emergency', mai: 'आपतकालमे जल्दी मदद',
     body: 'For bloat, poisoning or a hard labour, the doctor reaches you instead of you racing around to find one.' },
-  { icon: 'rupee', title: 'Honest, fair pricing', mai: 'उचित दाम',
+  { icon: 'rupee', title: 'Honest, fair pricing', mai: 'उचित शुल्क',
     body: 'Dr. Rajpal confirms the visit fee before setting out. Medicines are charged separately.' },
-  { icon: 'heart', title: 'One doctor you can trust', mai: 'भरोसाक डॉक्टर',
+  { icon: 'heart', title: 'One doctor you can trust', mai: 'एके भरोसेमन्द डाक्टर',
     body: 'The same familiar doctor every time, who knows your animals and your family.' },
 ];
 
 /* ---------- Stats ---------- */
 export const stats = [
-  { value: '5000+', label: 'Animals treated', mai: 'पशुक इलाज' },
+  { value: '5000+', label: 'Animals treated', mai: 'पशुक इलाज भेल' },
   { value: '40+', label: 'Villages covered', mai: 'गाम' },
   { value: '10+', label: 'Years of practice', mai: 'बरखक अनुभव' },
-  { value: '24/7', label: 'Emergency on call', mai: 'आपातकालीन सेवा' },
+  { value: '24/7', label: 'Emergency on call', mai: 'आपतकालमे फोन करू' },
 ];
 
 /* ---------- Coverage ---------- */
@@ -180,12 +180,12 @@ export const coverage = [
 /* ---------- Doctor ---------- */
 export const doctor = {
   name: 'Dr. Rajpal Singh',
-  nameMai: 'डॉक्टर राजपाल सिंह',
+  nameMai: 'डाक्टर राजपाल सिंह',
   role: 'Veterinary Doctor · Founder, Petvet Care',
   qualification: 'Trusted home-visit animal care across Darbhanga & Mithila',
   photo: import.meta.env.BASE_URL + 'About/2.webp',
   headline: 'A village vet who actually picks up the phone.',
-  headlineMai: 'गामक डॉक्टर, जे फोन उठबैत छथि।',
+  headlineMai: 'गामक डाक्टर, जे अहाँक फोनक जवाब दैत छथि।',
   bio: [
     'Dr. Rajpal Singh is the founder and owner of Petvet Care, serving Sundarpur, Darbhanga and the wider Mithila region with practical, door-to-door animal care. He grew up around cattle and farms, so he knows that here an animal is not just a pet. It is the family’s income and very often its food.',
     'Instead of sitting behind a clinic counter, he built Petvet Care around one simple promise: the doctor comes to you. From a buffalo struggling to give birth at dawn to a child’s injured puppy at night, his work has been shaped by years of field visits, close observation and patient follow-up across the district.',
@@ -193,7 +193,7 @@ export const doctor = {
   ],
   quote:
     'An animal cannot tell you where it hurts. So I read it, treat it, and put a worried family at ease, right there at their own door.',
-  quoteMai: 'पशु कहि नहि सकैत अछि जे ओकरा कतय पीड़ा अछि। हम ओकर पीड़ा बुझि कऽ इलाज करैत छी आ अहाँक घर पर अहाँक परिवार केँ ढाढ़स दैत छी।',
+  quoteMai: 'पशु कहि नहि सकैत अछि जे ओकरा कतय दरद छैक। हम ओकर दरद बुझि कऽ इलाज करैत छी आ अहाँक घर पर परिवारकेँ ढाढ़स दैत छी।',
 };
 
 /* ---------- Doctor gallery (public/About) ---------- */

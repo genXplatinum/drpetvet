@@ -2,13 +2,13 @@ export const pages = {
   '/': {
     name:'Petvet Care', title:'Veterinary Home Visits in Darbhanga | Dr. Rajpal Singh',
     description:'Dr. Rajpal Singh visits homes and farms in Darbhanga and nearby villages to care for cattle, dogs, cats and birds. Call Petvet Care or book on WhatsApp.',
-    card:'petvet', alt:'Petvet Care in Darbhanga. A cow and puppy meet in a Mithila courtyard. पशु चिकित्सा, अहाँक अंगना धरि।',
+    card:'petvet', alt:'Petvet Care in Darbhanga. A cow and puppy meet in a Mithila courtyard. पशुक इलाज, अहाँक घर पर।',
     photos:['angna-1402.webp','About/12.webp'],
   },
   '/services': {
     name:'Veterinary services', title:'Veterinary Services for Cattle & Pets in Darbhanga | Petvet Care',
     description:'See which home visits Dr. Rajpal Singh offers in Darbhanga, including cattle care, dog and cat visits, poultry care, vaccination and emergency calls.',
-    card:'services', alt:'हर पशु लेल सेवा. Veterinary care for cattle, dogs, cats and birds in Darbhanga.',
+    card:'services', alt:'सभ तरहक पशुक इलाज. Veterinary care for cattle, dogs, cats and birds in Darbhanga.',
   },
   '/about': {
     name:'Dr. Rajpal Singh', title:'Dr. Rajpal Singh | Home Visit Vet in Darbhanga',

@@ -28,7 +28,7 @@ export default function Logo() {
   return (
     <Link to="/" className="brand" aria-label="Petvet Care home">
       <Mark/>
-      <span>Petvet Care<small lang="mai">अहाँक अंगना धरि</small></span>
+      <span>Petvet Care<small lang="mai">अहाँक घर पर</small></span>
     </Link>
   );
 }

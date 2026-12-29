@@ -25,7 +25,7 @@ export default function Home() {
         <div className="wrap facts">
           <div><Icon name="location" size={31}/><p><span>Home visits</span>Darbhanga &amp; nearby villages</p></div>
           <div><Icon name="clock" size={30}/><p><span>Every day</span>7 am to 9 pm</p></div>
-          <div><Icon name="phone" size={29}/><p><span lang="mai">आपातकालीन सेवा</span>Emergency calls, day or night</p></div>
+          <div><Icon name="phone" size={29}/><p><span lang="mai">आपतकालमे सेवा</span>Emergency calls, day or night</p></div>
         </div>
       </div>
       <ServiceList />
@@ -35,7 +35,7 @@ export default function Home() {
             <img alt="Dr. Rajpal Singh beside a dog in the courtyard" src="/About/12.webp" width="800" height="1066" loading="lazy" />
           </figure>
           <div>
-            <Greeting>हमरा सभक परिचय</Greeting>
+            <Greeting>डाक्टरक परिचय</Greeting>
             <h2>{doctor.name}</h2>
             <p lang="mai" className="second-title">{site.bhar}</p>
             <p>Dr. Rajpal grew up around cattle. He founded Petvet Care in Sundarpur so that families could call a vet to their own courtyard, even for an animal too large to move.</p>
@@ -45,7 +45,7 @@ export default function Home() {
       </section>
       <section className="wrap reasons section">
         <div>
-          <Greeting>घर पर सेवा किएक?</Greeting>
+          <Greeting>घर पर इलाज किएक?</Greeting>
           <h2>Why a home visit?</h2>
           <Courtyard/>
         </div>

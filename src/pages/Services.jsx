@@ -12,7 +12,7 @@ export default function Services() {
     <>
       <div className="wrap">
         <header className="page-title">
-          <div><Greeting>सेवा</Greeting><h1 lang="mai">हर पशु लेल सेवा</h1></div>
+          <div><Greeting>सेवा</Greeting><h1 lang="mai">सभ तरहक पशुक इलाज</h1></div>
           <div><h2>Home visit services</h2><p>For an emergency, call Dr. Rajpal directly.</p><a className="text-link" href={tel()}><Icon name="phone" size={19}/>{PHONE_DISPLAY}</a></div>
         </header>
         <nav className="service-menu" aria-label="Go to service">
@@ -28,7 +28,7 @@ export default function Services() {
               <p>{s.summary}</p>
               <ul>{s.points.map(item=><li key={item}>{item}</li>)}</ul>
               <a className="text-link" href={wa('Namaste Dr. Rajpal, I need help with '+s.title+'. My animal is ')} target="_blank" rel="noreferrer">
-                <Icon name="whatsapp" size={20}/><span lang="mai">एहि सेवाक बारे मे पूछू</span>
+                <Icon name="whatsapp" size={20}/><span lang="mai">एहि सेवाक विषयमे पुछू</span>
               </a>
             </div>
           </section>)}

@@ -36,11 +36,11 @@ export default function Loader({ onComplete }) {
   return (
     <div ref={root} className="loader" role="presentation">
       <div className="loader__inner">
-        <span className="loader__greet mai">गोर लागी</span>
+        <span className="loader__greet mai">सादर प्रणाम</span>
         <div className="loader__mark"><Mark size={64} /></div>
         <div className="loader__name">
           <span className="loader__title">Petvet Care</span>
-          <span className="loader__sub mai">पशु चिकित्सा, अहाँक अंगना धरि</span>
+          <span className="loader__sub mai">पशुक इलाज, अहाँक घर पर</span>
         </div>
       </div>
     </div>
