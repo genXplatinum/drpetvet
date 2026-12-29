@@ -5,7 +5,7 @@ import { useFrame } from '@react-three/fiber';
  * Stylised low-poly desi dog (tan). Sits cheerfully with a fast wagging
  * tail, a lolling tongue and floppy ears that bounce.
  */
-export default function Dog({ bodyColor = '#D89A52', earColor = '#B97A38', reduced = false, phase = 0, ...props }) {
+export default function Dog({ bodyColor = '#D89A52', earColor = '#975524', reduced = false, phase = 0, ...props }) {
   const g = useRef();
   const tail = useRef();
   const head = useRef();
@@ -15,7 +15,6 @@ export default function Dog({ bodyColor = '#D89A52', earColor = '#B97A38', reduc
   useFrame((s) => {
     if (reduced || !g.current) return;
     const t = s.clock.elapsedTime + phase;
-    g.current.position.y = (props.position?.[1] ?? 0) + Math.sin(t * 2) * 0.03;
     if (tail.current) tail.current.rotation.z = Math.sin(t * 9) * 0.6 + 0.5; // fast wag
     if (head.current) head.current.rotation.z = Math.sin(t * 1.4) * 0.06;
     const tw = Math.sin(t * 4) * 0.2;
@@ -24,7 +23,7 @@ export default function Dog({ bodyColor = '#D89A52', earColor = '#B97A38', reduc
   });
 
   return (
-    <group ref={g} {...props} dispose={null}>
+    <group ref={g} {...props}>
       {/* Hind legs (sitting) */}
       <mesh position={[-0.28, 0.18, 0.22]} castShadow><sphereGeometry args={[0.18, 16, 12]} /><meshStandardMaterial color={bodyColor} roughness={0.8} /></mesh>
       <mesh position={[-0.28, 0.18, -0.22]} castShadow><sphereGeometry args={[0.18, 16, 12]} /><meshStandardMaterial color={bodyColor} roughness={0.8} /></mesh>
@@ -55,11 +54,11 @@ export default function Dog({ bodyColor = '#D89A52', earColor = '#B97A38', reduc
         {/* Tongue */}
         <mesh position={[0.4, -0.16, 0]} rotation={[0, 0, -0.3]} scale={[0.6, 1, 0.5]}><sphereGeometry args={[0.1, 12, 10]} /><meshStandardMaterial color="#E8607A" roughness={0.7} /></mesh>
         {/* Eyes */}
-        <mesh position={[0.22, 0.12, 0.15]}><sphereGeometry args={[0.055, 14, 12]} /><meshStandardMaterial color="#2b2118" /></mesh>
-        <mesh position={[0.22, 0.12, -0.15]}><sphereGeometry args={[0.055, 14, 12]} /><meshStandardMaterial color="#2b2118" /></mesh>
+        <mesh position={[0.265, 0.12, 0.15]}><sphereGeometry args={[0.055, 14, 12]} /><meshStandardMaterial color="#2b2118" /></mesh>
+        <mesh position={[0.265, 0.12, -0.15]}><sphereGeometry args={[0.055, 14, 12]} /><meshStandardMaterial color="#2b2118" /></mesh>
         {/* Floppy ears */}
-        <mesh ref={earL} position={[-0.04, 0.16, 0.28]} rotation={[0.3, 0, 0.2]} scale={[0.5, 1.2, 0.25]}><sphereGeometry args={[0.18, 14, 12]} /><meshStandardMaterial color={earColor} roughness={0.8} /></mesh>
-        <mesh ref={earR} position={[-0.04, 0.16, -0.28]} rotation={[-0.3, 0, 0.2]} scale={[0.5, 1.2, 0.25]}><sphereGeometry args={[0.18, 14, 12]} /><meshStandardMaterial color={earColor} roughness={0.8} /></mesh>
+        <mesh ref={earL} position={[0, 0.085, 0.28]} rotation={[0.3, 0, 0.2]} scale={[0.68, 1.25, 0.5]}><sphereGeometry args={[0.18, 14, 12]} /><meshStandardMaterial color={earColor} roughness={0.8} /></mesh>
+        <mesh ref={earR} position={[0, 0.085, -0.28]} rotation={[-0.3, 0, 0.2]} scale={[0.68, 1.25, 0.5]}><sphereGeometry args={[0.18, 14, 12]} /><meshStandardMaterial color={earColor} roughness={0.8} /></mesh>
       </group>
 
       {/* Tail */}

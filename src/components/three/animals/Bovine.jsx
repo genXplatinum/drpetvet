@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 
 /* A cylindrical leg. */
-function Leg({ position, color, h = 0.5, r = 0.1 }) {
+function Leg({ position, color, h = 0.76, r = 0.116 }) {
   return (
     <mesh position={position} castShadow>
       <cylinderGeometry args={[r, r * 0.82, h, 14]} />
@@ -38,7 +38,6 @@ export function Bovine({
   useFrame((s) => {
     if (reduced || !g.current) return;
     const t = s.clock.elapsedTime + phase;
-    g.current.position.y = (props.position?.[1] ?? 0) + Math.sin(t * 1.2) * 0.04;
     if (head.current) head.current.rotation.x = Math.sin(t * 0.9) * 0.07 - 0.04;
     if (tail.current) tail.current.rotation.z = Math.sin(t * 2.3) * 0.45;
     const tw = Math.sin(t * 3) * 0.16;
@@ -47,14 +46,14 @@ export function Bovine({
   });
 
   return (
-    <group ref={g} {...props} dispose={null}>
+    <group ref={g} {...props}>
       {/* Legs */}
-      <Leg position={[0.62, 0.25, 0.3]} color={bodyColor} />
-      <Leg position={[0.62, 0.25, -0.3]} color={bodyColor} />
-      <Leg position={[-0.55, 0.25, 0.3]} color={bodyColor} />
-      <Leg position={[-0.55, 0.25, -0.3]} color={bodyColor} />
+      <Leg position={[0.58, 0.39, 0.3]} color={bodyColor} />
+      <Leg position={[0.58, 0.39, -0.3]} color={bodyColor} />
+      <Leg position={[-0.55, 0.39, 0.3]} color={bodyColor} />
+      <Leg position={[-0.55, 0.39, -0.3]} color={bodyColor} />
       {/* Hooves */}
-      {[[0.62, 0.3], [0.62, -0.3], [-0.55, 0.3], [-0.55, -0.3]].map(([x, z], i) => (
+      {[[0.58, 0.3], [0.58, -0.3], [-0.55, 0.3], [-0.55, -0.3]].map(([x, z], i) => (
         <mesh key={i} position={[x, 0.04, z]} castShadow>
           <cylinderGeometry args={[0.12, 0.12, 0.1, 14]} />
           <meshStandardMaterial color={hoofColor} roughness={0.7} />
@@ -111,11 +110,11 @@ export function Bovine({
           <meshStandardMaterial color={snoutColor} roughness={0.7} />
         </mesh>
         {/* Nostrils */}
-        <mesh position={[0.52, -0.1, 0.1]}><sphereGeometry args={[0.035, 10, 8]} /><meshStandardMaterial color="#5a3540" /></mesh>
-        <mesh position={[0.52, -0.1, -0.1]}><sphereGeometry args={[0.035, 10, 8]} /><meshStandardMaterial color="#5a3540" /></mesh>
+        <mesh position={[0.554, -0.1, 0.1]}><sphereGeometry args={[0.035, 10, 8]} /><meshStandardMaterial color="#5a3540" /></mesh>
+        <mesh position={[0.554, -0.1, -0.1]}><sphereGeometry args={[0.035, 10, 8]} /><meshStandardMaterial color="#5a3540" /></mesh>
         {/* Eyes */}
-        <mesh position={[0.26, 0.12, 0.22]}><sphereGeometry args={[0.06, 14, 12]} /><meshStandardMaterial color="#2b2118" /></mesh>
-        <mesh position={[0.26, 0.12, -0.22]}><sphereGeometry args={[0.06, 14, 12]} /><meshStandardMaterial color="#2b2118" /></mesh>
+        <mesh position={[0.295, 0.12, 0.22]}><sphereGeometry args={[0.06, 14, 12]} /><meshStandardMaterial color="#2b2118" /></mesh>
+        <mesh position={[0.295, 0.12, -0.22]}><sphereGeometry args={[0.06, 14, 12]} /><meshStandardMaterial color="#2b2118" /></mesh>
         {/* Ears */}
         <mesh ref={earL} position={[-0.05, 0.18, 0.36]} rotation={[0, 0, 0.6]} scale={[0.5, 1, 0.22]}>
           <sphereGeometry args={[0.18, 14, 10]} /><meshStandardMaterial color={bodyColor} roughness={0.8} />
@@ -134,7 +133,7 @@ export function Bovine({
 
       {/* Tail */}
       <group ref={tail} position={[-0.78, 1.05, 0]}>
-        <mesh position={[-0.05, -0.3, 0]} rotation={[0, 0, 0.2]}>
+        <mesh position={[-0.06, -0.3, 0]} rotation={[0, 0, -0.2]}>
           <cylinderGeometry args={[0.04, 0.03, 0.7, 8]} />
           <meshStandardMaterial color={bodyColor} roughness={0.8} />
         </mesh>

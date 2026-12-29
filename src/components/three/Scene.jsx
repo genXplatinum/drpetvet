@@ -1,125 +1,99 @@
-import { Suspense, useRef } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Environment, Lightformer, ContactShadows } from '@react-three/drei';
-import { EffectComposer, DepthOfField, Bloom, Vignette, Noise } from '@react-three/postprocessing';
-import { BlendFunction } from 'postprocessing';
+import { Suspense } from 'react';
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
+import { RepeatWrapping, SRGBColorSpace, TextureLoader } from 'three';
 import { Cow, Buffalo } from './animals/Bovine';
 import Dog from './animals/Dog';
 import Cat from './animals/Cat';
 import Bird from './animals/Bird';
 
-/* Warm "sun" disc behind the scene — Bloom turns it into a soft glow. */
-function Sun() {
-  return (
-    <mesh position={[3.6, 3.2, -4]}>
-      <circleGeometry args={[1.5, 48]} />
-      <meshBasicMaterial color="#FFDD93" toneMapped={false} />
-    </mesh>
-  );
+function Block({ at, size, colour }) {
+  return <mesh position={at} receiveShadow castShadow>
+    <boxGeometry args={size}/><meshStandardMaterial color={colour} roughness={.92}/>
+  </mesh>;
 }
 
-/* The cast in a sunlit Mithila courtyard, with a slow cinematic drift. */
+function Pot({x,z,scale}) {
+  return <group position={[x,0,z]} scale={scale}>
+    <mesh position={[0,.31,0]} castShadow>
+      <cylinderGeometry args={[.37,.23,.6,24]}/><meshStandardMaterial color="#b54b24"/>
+    </mesh>
+    <mesh position={[0,.6,0]} castShadow>
+      <cylinderGeometry args={[.41,.41,.13,24]}/><meshStandardMaterial color="#e07140"/>
+    </mesh>
+    {[-.94,-.49,.15,.64,1].map((a,i)=>
+      <mesh key={a} position={[-Math.sin(a)*.45,.57+Math.cos(a)*.5,(i%2)*.16]} rotation={[.07*i,0,a]} scale={[.16,.62,.105]} castShadow>
+        <sphereGeometry args={[1,16,12]}/><meshStandardMaterial color={['#3a6f40','#89a643','#285937','#67892d','#408144'][i]}/>
+      </mesh>)}
+  </group>;
+}
+
+function PaintedWall() {
+  const band = useLoader(TextureLoader, '/patti.svg');
+  band.wrapS = RepeatWrapping;
+  band.repeat.x = 16;
+  band.colorSpace = SRGBColorSpace;
+  return <group position={[0,0,-3.1]}>
+    <Block at={[0,1.92,-.36]} size={[18,3.84,.6]} colour="#ecc189"/>
+    <Block at={[0,.28,0]} size={[18,.56,.28]} colour="#bc5028"/>
+    <Block at={[0,3.8,-.08]} size={[18,.25,.76]} colour="#a54024"/>
+    <mesh position={[0,3.37,-.053]}>
+      <planeGeometry args={[18,.26]}/><meshBasicMaterial map={band}/>
+    </mesh>
+    <Block at={[0,1.48,.025]} size={[2.51,2.96,.32]} colour="#6c291b"/>
+    {[-1,1].map(side=><group key={side}>
+      <Block at={[side*.56,1.41,.19]} size={[1.1,2.82,.12]} colour="#1e625a"/>
+      {[.76,2.04].map(y=>
+        <Block key={y} at={[side*.56,y,.264]} size={[.83,1.1,.06]} colour="#32786a"/>)}
+      <mesh position={[side*.16,1.32,.37]} castShadow>
+        <sphereGeometry args={[.075,14,10]}/><meshStandardMaterial color="#f9bc30"/>
+      </mesh>
+    </group>)}
+    <Block at={[0,.078,.34]} size={[2.83,.15,.78]} colour="#c68c60"/>
+    <Block at={[0,2.97,.21]} size={[2.74,.16,.46]} colour="#a83a1c"/>
+    <Pot x={-3.35} z={1.48} scale={1.45}/>
+    <Pot x={2.85} z={1} scale={1.72}/>
+    <Pot x={3.48} z={1.64} scale={.9}/>
+  </group>;
+}
+
 function Courtyard({ reduced }) {
-  const g = useRef();
-  const mouse = useRef({ x: 0, y: 0 });
   const { camera } = useThree();
-
-  useFrame((state) => {
-    const t = state.clock.elapsedTime;
-    const mx = typeof window !== 'undefined' ? (window.__pvcMouseX ?? 0) : 0;
-    const my = typeof window !== 'undefined' ? (window.__pvcMouseY ?? 0) : 0;
-    mouse.current.x += (mx - mouse.current.x) * 0.04;
-    mouse.current.y += (my - mouse.current.y) * 0.04;
-
-    if (g.current && !reduced) {
-      g.current.rotation.y = Math.sin(t * 0.12) * 0.14 + mouse.current.x * 0.12;
-      g.current.rotation.x = -mouse.current.y * 0.04;
-    }
-    // Slow cinematic camera breathing
+  useFrame(({pointer,clock}) => {
+    const t = clock.elapsedTime;
     if (!reduced) {
-      camera.position.x += ((mouse.current.x * 0.5) - camera.position.x) * 0.03;
-      camera.position.y += ((1.25 + my * 0.2 + Math.sin(t * 0.3) * 0.06) - camera.position.y) * 0.03;
-      camera.lookAt(0, 0.75, 0);
+      camera.position.x += (pointer.x*.58 + Math.sin(t*.31)*.24 - camera.position.x)*.05;
+      camera.position.y += (2.2+pointer.y*.22-camera.position.y)*.05;
     }
+    camera.lookAt(0,1.02,0);
   });
-
-  const small = typeof window !== 'undefined' && window.innerWidth < 820;
-
   return (
-    <group ref={g} scale={small ? 0.82 : 1} position={[small ? 0 : 0.35, -1.35, 0]}>
-      {/* Earthy ground */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
-        <circleGeometry args={[7, 64]} />
-        <meshStandardMaterial color="#C9B27E" roughness={1} />
+    <>
+      <mesh rotation={[-Math.PI/2,0,0]} receiveShadow>
+        <planeGeometry args={[26,26]} /><meshStandardMaterial color="#dca665" roughness={1}/>
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>
-        <ringGeometry args={[3.4, 6.9, 64]} />
-        <meshStandardMaterial color="#B79B62" roughness={1} />
-      </mesh>
-
-      <ContactShadows position={[0, 0.015, 0]} opacity={0.4} scale={13} blur={2.6} far={4.5} color="#3a2a12" />
-
-      {/* Hero focal animal (front, sharp), others softer behind via DOF */}
-      <Cow position={[0.6, 0, 1.1]} rotation={[0, -0.5, 0]} scale={1.04} reduced={reduced} phase={0} />
-      <Buffalo position={[-2.5, 0, -1.4]} rotation={[0, 0.6, 0]} scale={1.05} reduced={reduced} phase={1.5} />
-      <Dog position={[-0.9, 0, 0.4]} rotation={[0, 0.5, 0]} scale={0.92} reduced={reduced} phase={2.4} />
-      <Cat position={[2.1, 0, 0.7]} rotation={[0, -0.6, 0]} scale={0.82} reduced={reduced} phase={3.1} />
-      <Bird position={[-1.7, 2.2, 0.6]} rotation={[0, 0.5, 0]} scale={0.9} reduced={reduced} phase={0.8} />
-
-      <Sun />
-    </group>
+      <PaintedWall/>
+      <Cow position={[1.65,0,.02]} rotation={[0,-2.32,0]} scale={1.17} reduced={reduced} />
+      <Buffalo position={[-1.69,0,-.45]} rotation={[0,-.72,0]} scale={1.03} reduced={reduced} phase={1.5}/>
+      <Dog position={[-.88,0,1.35]} rotation={[0,-1.1,0]} scale={.88} reduced={reduced} phase={2.4}/>
+      <Cat position={[.35,0,1.37]} rotation={[0,-1.95,0]} scale={.88} reduced={reduced} phase={3.1}/>
+      <Bird position={[-1.76,2.06,0]} rotation={[0,-.39,0]} scale={1.08} reduced={reduced} phase={.8}/>
+    </>
   );
 }
 
 export default function Scene() {
-  const reduced =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (typeof window !== 'undefined' && !window.__pvcMouseBound) {
-    window.__pvcMouseBound = true;
-    window.addEventListener('pointermove', (e) => {
-      window.__pvcMouseX = (e.clientX / window.innerWidth) * 2 - 1;
-      window.__pvcMouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-    });
-  }
-
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   return (
-    <Canvas
-      className="scene-canvas"
-      dpr={[1, 1.5]}
-      shadows
-      camera={{ position: [0, 1.25, 7], fov: 40 }}
-      gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
-      onCreated={({ gl }) => gl.setClearColor('#F3E9D2', 1)}
-    >
-      <Suspense fallback={null}>
-        {/* Warm cinematic key + cool fill + rim */}
-        <ambientLight intensity={0.55} />
-        <directionalLight
-          position={[5, 7, 4]} intensity={2.6} color="#FFE6B8"
-          castShadow shadow-mapSize={[1024, 1024]}
-          shadow-camera-far={20} shadow-camera-left={-8} shadow-camera-right={8}
-          shadow-camera-top={8} shadow-camera-bottom={-8}
-        />
-        <directionalLight position={[-5, 3, 1]} intensity={0.7} color="#BFE0E8" />
-        <directionalLight position={[0, 4, -6]} intensity={1.1} color="#FFD68A" />
-
-        <Environment resolution={128} frames={1}>
-          <Lightformer form="rect" intensity={2} position={[3, 4, 2]} scale={[8, 6, 1]} color="#fff3d6" />
-          <Lightformer form="rect" intensity={1} position={[-4, 1, 2]} scale={[6, 8, 1]} color="#e9f3f6" />
-          <Lightformer form="ring" intensity={1.4} position={[3.6, 3.2, -3]} scale={3} color="#ffcf85" />
-        </Environment>
-
-        <Courtyard reduced={reduced} />
-
-        <EffectComposer enableNormalPass={false}>
-          <DepthOfField focusDistance={0.012} focalLength={0.03} bokehScale={4} height={480} />
-          <Bloom intensity={0.7} luminanceThreshold={0.62} luminanceSmoothing={0.3} mipmapBlur />
-          <Vignette eskil={false} offset={0.22} darkness={0.62} />
-          <Noise opacity={0.04} premultiply blendFunction={BlendFunction.OVERLAY} />
-        </EffectComposer>
-      </Suspense>
+    <Canvas frameloop={reduced ? 'demand' : 'always'} dpr={[1,1.75]} shadows
+      camera={{position:[0,2.2,7.3], fov:33}}
+      gl={{antialias:true,alpha:false}} onCreated={({gl})=>gl.setClearColor('#ffd48e',1)}>
+      <hemisphereLight args={['#fff4dd','#ffcb9b',1.55]}/>
+      <directionalLight position={[-3.7,7,4.4]} intensity={2.35} color="#fff5e2"
+        castShadow shadow-mapSize={[1024,1024]} shadow-bias={-.00035} shadow-normalBias={.022}
+        shadow-camera-far={20} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6}/>
+      <directionalLight position={[5,2,1]} intensity={.62} color="#dceaff"/>
+      <directionalLight position={[1,4,-2]} intensity={1.6} color="#ffe8b9"/>
+      <Suspense fallback={null}><Courtyard reduced={reduced}/></Suspense>
     </Canvas>
   );
 }

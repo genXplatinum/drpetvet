@@ -1,90 +1,66 @@
-import { useState } from 'react';
-import PageHeader from '../components/PageHeader';
-import Reveal from '../components/Reveal';
+import { useEffect, useState } from 'react';
+import { Greeting, Locations } from '../components/Care';
+import { site, wa, tel, ui, PHONE_DISPLAY, WA_DISPLAY } from '../data/site';
 import Icon from '../components/Icon';
-import { usePageMeta } from '../lib/seo';
-import { site, wa, tel, PHONE_DISPLAY, WA_DISPLAY } from '../data/site';
-import './Contact.css';
 
 const animals = ['Cow / Buffalo', 'Dog', 'Cat', 'Bird / Poultry', 'Other'];
 
 export default function Contact() {
-  usePageMeta(
-    'Contact & Book a Visit — Petvet Care | Dr. Rajpal Singh, Darbhanga',
-    'Book a home veterinary visit in Darbhanga & Mithila. WhatsApp or call Dr. Rajpal Singh, or send the quick form for a ready-to-send message.'
-  );
-
-  const [form, setForm] = useState({ name: '', village: '', animal: animals[0], problem: '', time: '' });
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
-
-  const submit = (e) => {
+  const [interactive,setInteractive] = useState(false);
+  useEffect(() => setInteractive(true), []);
+  const [copied,setCopied] = useState('');
+  function draft(form) {
+    const data = new FormData(form);
+    const field = name => String(data.get(name) || '').trim();
+    return ['Namaste Dr. Rajpal, I would like to book a home visit.',
+      field('name') && 'Name: ' + field('name'), 'Village / area: ' + field('village'),
+      'Animal: ' + field('animal'), 'Problem: ' + field('problem'),
+      'Preferred time: ' + (field('time') || 'As soon as possible')].filter(Boolean).join('\n');
+  }
+  async function submit(e) {
     e.preventDefault();
-    const msg =
-      `Namaste Dr. Rajpal, I would like to book a home visit.\n` +
-      `• Name: ${form.name || 'Not given'}\n` +
-      `• Village / area: ${form.village || 'Not given'}\n` +
-      `• Animal: ${form.animal}\n` +
-      `• Problem: ${form.problem || 'Not given'}\n` +
-      `• Preferred time: ${form.time || 'As soon as possible'}`;
-    window.open(wa(msg), '_blank', 'noopener');
-  };
-
+    const message = draft(e.currentTarget);
+    if (e.nativeEvent.submitter?.value === 'copy') {
+      try { await navigator.clipboard.writeText(message); setCopied('Copied'); }
+      catch { setCopied(message); }
+    } else {
+      window.open(wa(message), '_blank', 'noopener,noreferrer');
+    }
+  }
   return (
-    <div className="contact-page">
-      <PageHeader
-        accent="sindoor"
-        tag="सम्पर्क · Book a visit"
-        mai="आउ, गप करी"
-        title="Let’s get your animal back to health"
-        intro="The quickest way to reach Dr. Rajpal is WhatsApp or a phone call. Fill in the short form below and it opens a ready-to-send WhatsApp message. Or simply tap to call."
-      />
-
-      <section className="section">
-        <div className="container contact__grid">
-          <Reveal className="contact__side">
-            <a href={wa()} target="_blank" rel="noreferrer" className="contact__big contact__big--wa">
-              <Icon name="whatsapp" size={32} />
-              <span><strong className="mai">WhatsApp पर गप करू</strong><em>{WA_DISPLAY} · tap to chat</em></span>
-            </a>
-            <a href={tel()} className="contact__big contact__big--call">
-              <Icon name="phone" size={28} />
-              <span><strong>{PHONE_DISPLAY}</strong><em className="mai">अखने फोन करू</em></span>
-            </a>
-
-            <ul className="contact__details">
-              <li><span className="contact__d-icon"><Icon name="location" size={20} /></span><div><strong>Clinic base</strong><p>{site.address}</p></div></li>
-              <li><span className="contact__d-icon"><Icon name="clock" size={20} /></span><div><strong>Hours</strong><p>{site.hours}</p></div></li>
-              <li><span className="contact__d-icon"><Icon name="paw" size={20} /></span><div><strong>We treat</strong><p>Cows, buffaloes, dogs, cats, birds & poultry</p></div></li>
-            </ul>
-
-            <a className="contact__map" href={site.mapUrl} target="_blank" rel="noreferrer">
-              <Icon name="location" size={20} /> Open in Google Maps <span className="link__arrow">→</span>
-            </a>
-            <a className="contact__map" href={site.instagram} target="_blank" rel="noreferrer">
-              <Icon name="instagram" size={20} /> Follow on Instagram {site.instagramHandle} <span className="link__arrow">→</span>
-            </a>
-          </Reveal>
-
-          <Reveal className="contact__form-wrap card" variant="up">
-            <form className="contact__form" onSubmit={submit}>
-              <h2 className="contact__form-title">Request a home visit</h2>
-              <p className="contact__form-note">No account needed. This opens WhatsApp with your details already filled in.</p>
-
-              <label className="field"><span>Your name</span><input type="text" value={form.name} onChange={set('name')} placeholder="e.g. Ramesh Yadav" /></label>
-              <label className="field"><span>Village / area</span><input type="text" value={form.village} onChange={set('village')} placeholder="e.g. Benipur" /></label>
-              <label className="field"><span>Which animal?</span>
-                <select value={form.animal} onChange={set('animal')}>{animals.map((a) => <option key={a} value={a}>{a}</option>)}</select>
-              </label>
-              <label className="field"><span>What’s wrong?</span><textarea rows={3} value={form.problem} onChange={set('problem')} placeholder="Describe the problem briefly" /></label>
-              <label className="field"><span>Preferred time</span><input type="text" value={form.time} onChange={set('time')} placeholder="e.g. Today evening / urgent" /></label>
-
-              <button type="submit" className="btn btn--whatsapp btn--lg contact__submit">
-                <Icon name="whatsapp" size={20} /> Send on WhatsApp
-              </button>
-            </form>
-          </Reveal>
-        </div>
-      </section>
-    </div>
+    <>
+      <div className="wrap booking section">
+        <section>
+          <Greeting>सम्पर्क</Greeting>
+          <h1 lang="mai">आउ, गप करी</h1>
+          <p>Call Dr. Rajpal for an emergency. For a home visit, tell him your village, the animal and what you’ve noticed.</p>
+          <div className="numbers">
+            <a href={tel()}><Icon name="phone" size={25}/><span lang="mai">{ui.callNow}</span>{PHONE_DISPLAY}</a>
+            <a href={wa()} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={25}/><span lang="mai">{ui.bookWa}</span>{WA_DISPLAY}</a>
+          </div>
+          <p>{site.hours}</p>
+          <address>{site.address}</address>
+          <a className="text-link" href={site.mapUrl} target="_blank" rel="noreferrer">Open in Google Maps ↗</a>
+        </section>
+        <form id="visit" tabIndex={-1} onSubmit={submit} onInput={()=>setCopied('')}>
+          <h2>Request a home visit</h2>
+          <p>Review your message in WhatsApp before sending it. Dr. Rajpal will confirm the time.</p>
+          <label>Your name <small>(optional)</small><input name="name" autoComplete="name" maxLength="70"/></label>
+          <label>Village or area<input name="village" placeholder="e.g. Benipur" required pattern=".*\S.*" maxLength="140"/></label>
+          <label>Which animal?
+            <select name="animal">{animals.map(a=><option value={a} key={a}>{a}</option>)}</select>
+          </label>
+          <label>What’s wrong?<textarea name="problem" rows="3" maxLength="700" required
+            onInput={e=>e.target.setCustomValidity(e.target.value.trim() ? '' : 'Describe the problem briefly.')}/></label>
+          <label>Preferred time <small>(optional)</small><input name="time" maxLength="70" placeholder="e.g. This evening"/></label>
+          <div className="send">
+            <button className="action" type="submit" disabled={!interactive}><Icon name="whatsapp" size={22}/>Open WhatsApp</button>
+            <button type="submit" value="copy" className="text-link" disabled={!interactive}>Copy message</button>
+          </div>
+          <div role="status">{copied==='Copied' ? 'Message copied.' : copied && <textarea readOnly aria-label="Copy your message" value={copied} rows={6} onFocus={e=>e.target.select()}/>}</div>
+        </form>
+      </div>
+      <Locations/>
+    </>
   );
 }

@@ -1,106 +1,41 @@
-import { Link } from 'react-router-dom';
-import PageHeader from '../components/PageHeader';
-import Reveal from '../components/Reveal';
-import Icon from '../components/Icon';
-import { Sun, Fish } from '../components/Madhubani';
-import { usePageMeta } from '../lib/seo';
-import { doctor, doctorGallery, stats, faqs, wa } from '../data/site';
-import './About.css';
-
-const asset = (p) => import.meta.env.BASE_URL + p;
+import { doctor, doctorGallery, faqs, stats, site } from '../data/site';
+import { ContactLinks, Greeting } from '../components/Care';
 
 export default function About() {
-  usePageMeta(
-    'About Dr. Rajpal Singh — Petvet Care | Veterinary doctor, Darbhanga',
-    'Meet Dr. Rajpal Singh, founder of Petvet Care, known for practical home-visit veterinary care across Sundarpur, Darbhanga and the Mithila region.'
-  );
-
   return (
-    <div className="about-page">
-      <PageHeader
-        accent="peacock"
-        tag="हमरा सभक बारे · The doctor"
-        tagVariant="tag--peacock"
-        mai={doctor.headlineMai}
-        title="A village vet who actually picks up the phone."
-        intro={doctor.headline}
-      />
-
-      <section className="section about-intro">
-        <div className="container about-intro__grid">
-          <Reveal className="about-intro__photo" variant="up">
-            <div className="about-intro__frame"><img src={doctor.photo} alt={doctor.name} loading="lazy" /></div>
-            <Sun size={76} className="about-intro__sun" />
-            <div className="about-intro__cred card">
-              <span className="about-intro__cred-name">{doctor.name}</span>
-              <span className="mai about-intro__cred-mai">{doctor.nameMai}</span>
-              <span className="about-intro__cred-role">{doctor.role}</span>
-              <span className="about-intro__cred-qual">{doctor.qualification}</span>
-            </div>
-          </Reveal>
-          <Reveal className="about-intro__text">
-            {doctor.bio.map((para, i) => <p key={i} className={i === 0 ? 'lead' : ''}>{para}</p>)}
-            <blockquote className="about-intro__quote">
-              <Fish size={56} className="about-intro__fish" />
-              <span className="mai about-intro__quote-mai">“{doctor.quoteMai}”</span>
-              <span className="about-intro__quote-en">“{doctor.quote}”</span>
-            </blockquote>
-          </Reveal>
+    <>
+      <section className="wrap portrait profile section">
+        <div>
+          <Greeting>हमरा सभक बारे</Greeting>
+          <h1>{doctor.name}</h1>
+          <p lang="mai" className="second-title">{doctor.nameMai}</p>
+          <p>{doctor.role}</p>
+          <p>Dr. Rajpal grew up around cattle and farms. In many families here, a cow provides both the milk on the table and the money that pays the bills.</p>
+          <p>He started Petvet Care in Sundarpur, Darbhanga. His rounds take him from cattle sheds to family homes across Mithila, often to see an animal that would be difficult to take to a clinic.</p>
+          <ContactLinks />
         </div>
+        <figure className="photo">
+          <img src={doctor.photo} width="800" height="1067" fetchPriority="high" alt={doctor.name}/>
+        </figure>
       </section>
-
-      <section className="section about-gallery">
-        <div className="container">
-          <div className="section-head section-head--center">
-            <span className="tag tag--center tag--leaf">In person</span>
-            <h2>Meet Dr. Rajpal</h2>
-            <p className="lead muted">The familiar face you will see at your door.</p>
-          </div>
-          <div className="gallery__grid">
-            {doctorGallery.map((g, i) => (
-              <Reveal as="figure" key={g.src} className="gallery__item" variant="up" delay={(i % 3) * 80}>
-                <img src={asset(g.src)} alt={g.alt} loading="lazy" />
-              </Reveal>
-            ))}
-          </div>
+      <figure className="doctor-band quotation">
+        <blockquote lang="mai">“{doctor.quoteMai}”</blockquote>
+        <p>{doctor.quote}</p>
+        <figcaption>{doctor.name}</figcaption>
+      </figure>
+      <section className="wrap album section">
+        <Greeting>{doctor.headlineMai}</Greeting>
+        <h2>Dr. Rajpal in person</h2>
+        <div className="pictures">
+          {[0,1,3].map(i=><img key={i} src={'/'+doctorGallery[i].src.replace('.jpg','.webp')} alt={doctorGallery[i].alt}
+            loading="lazy" decoding="async" width="800" height="1067"/>)}
         </div>
+        <div className="totals">{stats.map(stat=><p key={stat.label}><strong>{stat.value}</strong><span lang="mai">{stat.mai}</span>{stat.label}</p>)}</div>
       </section>
-
-      <section className="about-stats">
-        <div className="container about-stats__row">
-          {stats.map((s) => (
-            <Reveal key={s.label} className="about-stats__item" variant="up">
-              <span className="about-stats__value">{s.value}</span>
-              <span className="mai about-stats__mai">{s.mai}</span>
-              <span className="about-stats__label">{s.label}</span>
-            </Reveal>
-          ))}
-        </div>
+      <section className="wrap reasons section">
+        <div><Greeting>{site.bhar}</Greeting><h2>Common questions</h2></div>
+        <div className="questions">{faqs.map((f,i)=><details key={f.q} open={i===0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
       </section>
-
-      <section className="section about-faq">
-        <div className="container">
-          <div className="section-head section-head--center">
-            <span className="tag tag--center">Good to know</span>
-            <h2>Common questions</h2>
-          </div>
-          <div className="faq__list">
-            {faqs.map((f, i) => (
-              <Reveal as="details" key={i} className="faq__item" variant="up" delay={i * 60} {...(i === 0 ? { open: true } : {})}>
-                <summary className="faq__q">{f.q}<span className="faq__icon" aria-hidden="true"><Icon name="arrow" size={18} /></span></summary>
-                <p className="faq__a">{f.a}</p>
-              </Reveal>
-            ))}
-          </div>
-          <div className="about-faq__cta">
-            <p className="lead">Still have a question?</p>
-            <a href={wa('Namaste Dr. Rajpal, I have a question.')} target="_blank" rel="noreferrer" className="btn btn--whatsapp btn--lg">
-              <Icon name="whatsapp" size={20} /> WhatsApp पर गप करू
-            </a>
-            <Link to="/services" className="link">See all services <span className="link__arrow">→</span></Link>
-          </div>
-        </div>
-      </section>
-    </div>
+    </>
   );
 }

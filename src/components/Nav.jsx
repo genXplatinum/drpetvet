@@ -1,80 +1,48 @@
-import { useEffect, useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import Logo from './Logo';
 import Icon from './Icon';
-import { useLenis } from './SmoothScroll';
-import { nav, wa, PHONE_DISPLAY } from '../data/site';
-import './Nav.css';
+import { nav, tel, PHONE_DISPLAY } from '../data/site';
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const lenis = useLenis();
-  const location = useLocation();
-
+  const toggle = useRef(null);
+  const header = useRef(null);
+  const { key } = useLocation();
+  useEffect(() => setOpen(false), [key]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => setOpen(false), [location.pathname]);
-  useEffect(() => {
-    if (!lenis) return;
-    if (open) lenis.stop(); else lenis.start();
-  }, [open, lenis]);
-
+    if (!open) return;
+    const outside = (e) => { if (!header.current?.contains(e.target)) setOpen(false); };
+    const close = () => setOpen(false);
+    const desktop = matchMedia('(min-width: 861px)');
+    desktop.addEventListener('change', close);
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    return () => {
+      desktop.removeEventListener('change', close);
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+    };
+  }, [open]);
   return (
-    <>
-      <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
-        <div className="nav__inner container">
-          <Link to="/" className="nav__logo" aria-label="Petvet Care, home">
-            <Logo />
-          </Link>
-
-          <nav className="nav__links" aria-label="Primary">
-            {nav.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.to === '/'}
-                className={({ isActive }) => `nav__link ${isActive ? 'is-active' : ''}`}>
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="nav__actions">
-            <a href={wa()} target="_blank" rel="noreferrer" className="btn btn--whatsapp nav__cta">
-              <Icon name="whatsapp" size={18} />
-              <span className="mai">बुक करू</span>
-            </a>
-            <button className="nav__burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}>
-              <span /><span /><span />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <div className={`nav__overlay ${open ? 'is-open' : ''}`} aria-hidden={!open}>
-        <div className="nav__overlay-inner container">
-          <ul className="nav__overlay-list">
-            {nav.map((item) => (
-              <li key={item.to}>
-                <NavLink to={item.to} end={item.to === '/'} className="nav__overlay-link">
-                  <span className="mai nav__overlay-mai">{item.mai}</span>
-                  <span>{item.label}</span>
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-          <div className="nav__overlay-foot">
-            <a href={wa()} target="_blank" rel="noreferrer" className="btn btn--whatsapp btn--lg">
-              <Icon name="whatsapp" size={20} /> WhatsApp पर गप करू
-            </a>
-            <span className="nav__overlay-phone"><Icon name="phone" size={16} /> {PHONE_DISPLAY}</span>
-          </div>
-        </div>
+    <header className="mast" ref={header} onKeyDown={e => {
+      if (e.key === 'Escape' && open) { setOpen(false); toggle.current.focus(); }
+    }}>
+      <div className="wrap mast-row">
+        <Logo />
+        <a className="call-small" aria-label={'Call Dr. Rajpal ' + PHONE_DISPLAY} href={tel()}><Icon name="phone" size={18} /><span>Call</span></a>
+        <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="main-nav"
+          aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)} ref={toggle}><i/><i/></button>
+        <nav id="main-nav" aria-label="Main" className={open ? 'is-open' : ''}>
+          {nav.map(item => (
+            <NavLink key={item.to} to={item.to} end>
+              {item.label}<span lang="mai">{item.mai}</span>
+            </NavLink>
+          ))}
+          <Link to="/contact#visit" className="menu-visit">Book a visit<span lang="mai">बुक करू</span></Link>
+        </nav>
+        <Link className="book" to="/contact#visit" aria-label="Book a visit"><span lang="mai">बुक करू</span> Book a visit <Icon name="arrow" size={20}/></Link>
       </div>
-    </>
+    </header>
   );
 }

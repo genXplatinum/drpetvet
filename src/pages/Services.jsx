@@ -1,81 +1,40 @@
-import { Link } from 'react-router-dom';
-import PageHeader from '../components/PageHeader';
-import Reveal from '../components/Reveal';
+import { services, wa, tel, PHONE_DISPLAY } from '../data/site';
 import Icon from '../components/Icon';
-import { CornerKolam } from '../components/Madhubani';
-import { usePageMeta } from '../lib/seo';
-import { services, process, wa } from '../data/site';
-import './Services.css';
+import { Steps, Greeting } from '../components/Care';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 
 export default function Services() {
-  usePageMeta(
-    'Services — Petvet Care | Home vet for cattle, pets & birds, Darbhanga',
-    'Cattle & buffalo treatment, dog & cat care, poultry, vaccination, deworming and emergency home visits across Darbhanga and Mithila.'
-  );
-
+  const { hash } = useLocation();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   return (
-    <div className="services-page">
-      <PageHeader
-        accent="leaf"
-        tag="सेवा · What we do"
-        tagVariant="tag--leaf"
-        mai="हर पशु लेल सेवा"
-        title="Doorstep care for every animal"
-        intro="Proper veterinary treatment, brought to your home, farm or gaushala. From the largest livestock to the smallest family pet, here is how Dr. Rajpal can help."
-      />
-
-      <section className="section">
-        <div className="container">
-          <div className="svc-list">
-            {services.map((s, i) => (
-              <Reveal as="article" key={s.id} className={`svc-full svc-full--${s.accent}`} variant="up" delay={(i % 2) * 80}>
-                <CornerKolam size={42} className="svc-full__corner" />
-                <div className="svc-full__head">
-                  <span className="svc-full__icon"><Icon name={s.icon} size={34} /></span>
-                  <div>
-                    <h2 className="svc-full__title">{s.title}</h2>
-                    <span className="mai svc-full__mai">{s.mai}</span>
-                  </div>
-                </div>
-                <p className="svc-full__summary">{s.summary}</p>
-                <ul className="svc-full__points">
-                  {s.points.map((p) => (
-                    <li key={p}><Icon name="check" size={18} className="svc-full__check" /> {p}</li>
-                  ))}
-                </ul>
-                <a href={wa(`Namaste Dr. Rajpal, I need help with: ${s.title}. My animal is `)} target="_blank" rel="noreferrer" className="link svc-full__cta">
-                  <Icon name="whatsapp" size={16} /> ई बारे मे पुछू
-                </a>
-              </Reveal>
-            ))}
-          </div>
+    <>
+      <div className="wrap">
+        <header className="page-title">
+          <div><Greeting>सेवा</Greeting><h1 lang="mai">हर पशु लेल सेवा</h1></div>
+          <div><h2>Home visit services</h2><p>For an emergency, call Dr. Rajpal directly.</p><a className="text-link" href={tel()}><Icon name="phone" size={19}/>{PHONE_DISPLAY}</a></div>
+        </header>
+        <nav className="service-menu" aria-label="Go to service">
+          {services.map(s=><Link key={s.id} to={'#'+s.id} lang="mai" aria-current={mounted && hash==='#'+s.id?'location':undefined}>{s.mai}</Link>)}
+        </nav>
+        <div className="care-list">
+          {services.map(s=><section key={s.id} id={s.id} className={mounted && hash==='#'+s.id?'selected':undefined} tabIndex={-1}>
+            <div>
+              <Icon name={s.icon} size={44}/>
+              <h2><span lang="mai">{s.mai}</span>{s.title}</h2>
+            </div>
+            <div>
+              <p>{s.summary}</p>
+              <ul>{s.points.map(item=><li key={item}>{item}</li>)}</ul>
+              <a className="text-link" href={wa('Namaste Dr. Rajpal, I need help with '+s.title+'. My animal is ')} target="_blank" rel="noreferrer">
+                <Icon name="whatsapp" size={20}/><span lang="mai">ई बारे मे पुछू</span>
+              </a>
+            </div>
+          </section>)}
         </div>
-      </section>
-
-      <section className="section svc-process">
-        <div className="container">
-          <div className="section-head section-head--center">
-            <span className="tag tag--center tag--peacock">कोना · How it works</span>
-            <h2>From call to cure</h2>
-          </div>
-          <div className="svc-process__row">
-            {process.map((p) => (
-              <Reveal key={p.step} className="svc-process__step" variant="up">
-                <span className="svc-process__num mai">{p.step}</span>
-                <h3>{p.title}</h3>
-                <span className="mai svc-process__mai">{p.mai}</span>
-                <p>{p.body}</p>
-              </Reveal>
-            ))}
-          </div>
-          <div className="svc-process__cta">
-            <a href={wa()} target="_blank" rel="noreferrer" className="btn btn--whatsapp btn--lg">
-              <Icon name="whatsapp" size={20} /> WhatsApp पर गप करू
-            </a>
-            <Link to="/contact" className="btn btn--ghost btn--lg">More ways to reach us</Link>
-          </div>
-        </div>
-      </section>
-    </div>
+      </div>
+      <Steps />
+    </>
   );
 }

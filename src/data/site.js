@@ -69,7 +69,7 @@ export const services = [
     id: 'cattle', icon: 'cow', accent: 'leaf',
     title: 'Cattle & Buffalo Care', mai: 'गाय-महिंस सेवा',
     summary:
-      'Full treatment for your cattle right there at the farm, from a cow running a fever to a buffalo having a hard time giving birth. This is the work Dr. Rajpal does every single day.',
+      'Dr. Rajpal examines cows and buffaloes at your farm or gaushala, from routine pregnancy checks to help during calving.',
     points: [
       'Treatment for fever, infection and injury',
       'Pregnancy check and help during calving',
@@ -81,7 +81,7 @@ export const services = [
     id: 'pets', icon: 'dog', accent: 'sindoor',
     title: 'Dog & Cat Care', mai: 'कुकुर-बिलाइ सेवा',
     summary:
-      'Your dog or cat gets proper attention without a stressful ride in the car. Checkups, vaccinations and treatment, all done calmly in your own home.',
+      'The examination takes place at home. You can show the doctor where your dog or cat sleeps, what they eat and what has changed.',
     points: [
       'Vaccination for puppies, kittens and adults',
       'Rabies vaccination',
@@ -93,7 +93,7 @@ export const services = [
     id: 'birds', icon: 'bird', accent: 'peacock',
     title: 'Birds & Poultry', mai: 'चिड़ै-मुर्गी सेवा',
     summary:
-      'Backyard hens, roosters or a pet parrot. These small patients need a gentle, experienced hand and the right medicine, and that is exactly what they get.',
+      'For a pet bird or a backyard flock, tell Dr. Rajpal how many birds you keep and how many seem unwell.',
     points: [
       'Poultry flock health and vaccination',
       'Deworming and nutrition for birds',
@@ -105,7 +105,7 @@ export const services = [
     id: 'vaccination', icon: 'syringe', accent: 'magenta',
     title: 'Vaccination & Deworming', mai: 'टीका आ कीड़ा-दवाइ',
     summary:
-      'It is always easier to stop a disease than to treat one. Dr. Rajpal handles vaccination and deworming for a single pet or your whole herd, on a proper schedule.',
+      'Arrange a visit for one animal or the whole herd. If you have a record of earlier vaccinations, you can share it with the doctor.',
     points: [
       'Vaccination through the seasons',
       'Regular deworming',
@@ -117,7 +117,7 @@ export const services = [
     id: 'emergency', icon: 'cross', accent: 'sindoor',
     title: 'Emergency Home Visits', mai: 'तुरंत सेवा',
     summary:
-      'When something goes wrong, every minute counts. Call Dr. Rajpal and he sets out to reach you, day or night, anywhere in Darbhanga and the villages around it.',
+      'Call Dr. Rajpal directly. Give your village name and the nearest landmark so he can confirm when he can reach you.',
     points: [
       'Quick help for accidents and poisoning',
       'Difficult labour and bloat',
@@ -144,7 +144,7 @@ export const process = [
   { step: '०१', title: 'Call or WhatsApp', mai: 'फोन वा WhatsApp करू',
     body: 'Tell us which animal it is, what the problem looks like, and your village. One message on WhatsApp is enough to get started.' },
   { step: '०२', title: 'We fix a time', mai: 'समय तय होइत अछि',
-    body: 'Dr. Rajpal calls back with a visit time. If it is an emergency, he leaves right away.' },
+    body: 'Dr. Rajpal calls back to confirm the time and directions. For urgent visits, call him directly.' },
   { step: '०३', title: 'Doctor comes to you', mai: 'डॉक्टर अहाँक घर अबैत छथि',
     body: 'He arrives with medicines and equipment, examines your animal calmly, and treats it on the spot.' },
   { step: '०४', title: 'Care & follow up', mai: 'इलाज आ देखभाल',
@@ -158,7 +158,7 @@ export const why = [
   { icon: 'clock', title: 'Faster in an emergency', mai: 'आपात मे तेज',
     body: 'For bloat, poisoning or a hard labour, the doctor reaches you instead of you racing around to find one.' },
   { icon: 'rupee', title: 'Honest, fair pricing', mai: 'ईमानदार दाम',
-    body: 'The visit charge is fair and you are told it before he comes. No hidden costs and no overcharging.' },
+    body: 'Dr. Rajpal confirms the visit fee before setting out. Medicines are charged separately.' },
   { icon: 'heart', title: 'One doctor you can trust', mai: 'भरोसा के डॉक्टर',
     body: 'The same familiar doctor every time, who knows your animals and your family.' },
 ];
@@ -183,7 +183,7 @@ export const doctor = {
   nameMai: 'डॉक्टर राजपाल सिंह',
   role: 'Veterinary Doctor · Founder, Petvet Care',
   qualification: 'Trusted home-visit animal care across Darbhanga & Mithila',
-  photo: import.meta.env.BASE_URL + 'About/2.jpg',
+  photo: import.meta.env.BASE_URL + 'About/2.webp',
   headline: 'A village vet who actually picks up the phone.',
   headlineMai: 'गाम के डॉक्टर, जे फोन उठबैत छथि।',
   bio: [
@@ -225,7 +225,7 @@ export const faqs = [
   { q: 'Do you handle emergencies at night?',
     a: 'Yes. For real emergencies like accidents, poisoning, difficult labour or bloat, Dr. Rajpal is available day and night.' },
   { q: 'How much does a home visit cost?',
-    a: 'The visit charge is kept fair and is told to you before he comes. Medicines are charged separately at honest rates.' },
+    a: 'Call with your village name to confirm the visit fee in advance. Medicines are charged separately.' },
   { q: 'How do I book?',
     a: 'The quickest way is WhatsApp. Send one message with your animal, the problem and your village. You can also just call the number.' },
 ];

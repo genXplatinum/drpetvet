@@ -22,7 +22,7 @@ export default function Bird({ bodyColor = '#3FA7FF', wingColor = '#1F7FD6', bel
   });
 
   return (
-    <group ref={g} {...props} dispose={null}>
+    <group ref={g} {...props}>
       {/* Body */}
       <mesh castShadow scale={[1.1, 1, 1]}>
         <sphereGeometry args={[0.26, 24, 18]} />

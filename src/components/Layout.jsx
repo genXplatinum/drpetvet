@@ -1,46 +1,31 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Nav from './Nav';
 import Footer from './Footer';
-import WhatsAppFab from './WhatsAppFab';
-import { useLenis } from './SmoothScroll';
-import { ScrollTrigger } from '../lib/gsap';
-import './Layout.css';
-
-const Scene = lazy(() => import('./three/Scene'));
+import { usePageMeta } from '../lib/seo';
 
 export default function Layout() {
-  const location = useLocation();
-  const lenis = useLenis();
-  const isHome = location.pathname === '/';
-
-  useEffect(() => {
-    if (lenis) lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo(0, 0);
-    const id = setTimeout(() => ScrollTrigger.refresh(), 90);
-    return () => clearTimeout(id);
-  }, [location.pathname, lenis]);
-
+  const {pathname,hash,key} = useLocation();
+  usePageMeta(pathname);
+  const main = useRef(null);
+  const first = useRef(true);
+  useLayoutEffect(() => {
+    const section = document.getElementById(hash.slice(1));
+    if (section) {
+      section.scrollIntoView({behavior:'instant'});
+      section.focus({preventScroll:true});
+    } else if (!first.current) {
+      window.scrollTo({top:0,behavior:'instant'});
+      main.current.focus({preventScroll:true});
+    }
+    first.current = false;
+  }, [pathname,hash,key]);
   return (
     <>
-      <a href="#main" className="skip-link">Skip to content</a>
-
-      {isHome && (
-        <div className="canvas-layer" aria-hidden="true">
-          <Suspense fallback={null}>
-            <Scene />
-          </Suspense>
-        </div>
-      )}
-
+      <a href="#main" className="skip">Skip to content</a>
       <Nav />
-
-      <main id="main" key={location.pathname} className="page">
-        <Outlet />
-      </main>
-
+      <main ref={main} id="main" tabIndex={-1}><Outlet /></main>
       <Footer />
-      <WhatsAppFab />
     </>
   );
 }
