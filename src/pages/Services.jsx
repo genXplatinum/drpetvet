@@ -16,7 +16,7 @@ export default function Services() {
           <div><h2>Home visit services</h2><p>For an emergency, call Dr. Rajpal directly.</p><a className="text-link" href={tel()}><Icon name="phone" size={19}/>{PHONE_DISPLAY}</a></div>
         </header>
         <nav className="service-menu" aria-label="Go to service">
-          {services.map(s=><Link key={s.id} to={'#'+s.id} lang="mai" aria-current={mounted && hash==='#'+s.id?'location':undefined}>{s.mai}</Link>)}
+          {services.map(s=><Link key={s.id} to={'/services/#'+s.id} lang="mai" aria-current={mounted && hash==='#'+s.id?'location':undefined}>{s.mai}</Link>)}
         </nav>
         <div className="care-list">
           {services.map(s=><section key={s.id} id={s.id} className={mounted && hash==='#'+s.id?'selected':undefined} tabIndex={-1}>

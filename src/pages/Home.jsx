@@ -39,7 +39,7 @@ export default function Home() {
             <h2>{doctor.name}</h2>
             <p lang="mai" className="second-title">{site.bhar}</p>
             <p>Dr. Rajpal grew up around cattle. He founded Petvet Care in Sundarpur so that families could call a vet to their own courtyard, even for an animal too large to move.</p>
-            <Link className="text-link" to="/about"><span lang="mai">{ui.readStory}</span> <Icon name="arrow" size={20}/></Link>
+            <Link className="text-link" to="/about/"><span lang="mai">{ui.readStory}</span> <Icon name="arrow" size={20}/></Link>
           </div>
         </div>
       </section>

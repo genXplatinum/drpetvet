@@ -39,9 +39,9 @@ export default function Nav() {
               {item.label}<span lang="mai">{item.mai}</span>
             </NavLink>
           ))}
-          <Link to="/contact#visit" className="menu-visit">Book a visit<span lang="mai">भेटक समय तय करू</span></Link>
+          <Link to="/contact/#visit" className="menu-visit">Book a visit<span lang="mai">भेटक समय तय करू</span></Link>
         </nav>
-        <Link className="book" to="/contact#visit" aria-label="Book a visit"><span lang="mai">भेटक समय तय करू</span> Book a visit <Icon name="arrow" size={20}/></Link>
+        <Link className="book" to="/contact/#visit" aria-label="Book a visit"><span lang="mai">भेटक समय तय करू</span> Book a visit <Icon name="arrow" size={20}/></Link>
       </div>
     </header>
   );

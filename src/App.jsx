@@ -17,7 +17,7 @@ export default function App() {
           <section className="wrap section">
             <h1>Page not found</h1>
             <p><Link className="text-link" to="/">Petvet Care home</Link></p>
-            <Link className="text-link" to="/contact">Book a home visit</Link>
+            <Link className="text-link" to="/contact/">Book a home visit</Link>
           </section>
         } />
       </Route>

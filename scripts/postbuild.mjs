@@ -26,7 +26,7 @@ for(const path of [...Object.keys(pages),'/404.html']) {
   const html = template.replace(head,()=>[
     '<title>'+safe(title)+'</title>', '<link rel="canonical" href="'+url+'" />', ...tags,
     '<script id="seo-structured-data" type="application/ld+json">'+graph+'</script>',
-  ].join('\n    ')).replace(root,()=>'<div id="root">'+render(path)+'</div>');
+  ].join('\n    ')).replace(root,()=>'<div id="root">'+render(new URL(url).pathname)+'</div>');
   if(!pages[path]) {
     writeFileSync('dist/404.html',html);
     continue;

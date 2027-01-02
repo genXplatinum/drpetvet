@@ -45,7 +45,7 @@ export function Steps() {
           <p>{s.body}</p>
         </li>)}
       </ol>
-      <Link to="/contact#visit" className="text-link">Request a home visit <Icon name="arrow" size={20}/></Link>
+      <Link to="/contact/#visit" className="text-link">Request a home visit <Icon name="arrow" size={20}/></Link>
     </div>
   </section>;
 }
@@ -55,10 +55,10 @@ export function ServiceList() {
       <Greeting>सेवा</Greeting>
       <h2>Care at home</h2>
       <p>From a calf in the cowshed to the dog asleep by your door, Dr. Rajpal sees your animals where they live.</p>
-      <Link className="text-link" to="/services"><span lang="mai">{ui.allServices}</span> <Icon name="arrow" size={20} /></Link>
+      <Link className="text-link" to="/services/"><span lang="mai">{ui.allServices}</span> <Icon name="arrow" size={20} /></Link>
     </div>
     <div className="service-lines">
-      {services.map(s => <Link key={s.id} to={'/services#'+s.id}>
+      {services.map(s => <Link key={s.id} to={'/services/#'+s.id}>
         <Icon name={s.icon} size={28}/>
         <span lang="mai">{s.mai}</span>
         <span>{s.title}</span>

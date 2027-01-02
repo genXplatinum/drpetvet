@@ -58,9 +58,9 @@ export const ui = {
 
 export const nav = [
   { label: 'Home', mai: 'मुखपृष्ठ', to: '/' },
-  { label: 'Services', mai: 'सेवा', to: '/services' },
-  { label: 'About', mai: 'परिचय', to: '/about' },
-  { label: 'Contact', mai: 'सम्पर्क', to: '/contact' },
+  { label: 'Services', mai: 'सेवा', to: '/services/' },
+  { label: 'About', mai: 'परिचय', to: '/about/' },
+  { label: 'Contact', mai: 'सम्पर्क', to: '/contact/' },
 ];
 
 /* ---------- Services ---------- */
